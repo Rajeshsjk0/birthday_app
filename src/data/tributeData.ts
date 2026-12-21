@@ -1,16 +1,17 @@
-import flowers from "../assets/memories/flowers.jpg";
-import coast from "../assets/memories/coast.jpg";
-import sunlight from "../assets/memories/sunlight.jpg";
-import mountains from "../assets/memories/mountains.jpg";
-import coffee from "../assets/memories/coffee.jpg";
+import woodlandSelfie from "../assets/memories/IMG-20251220-WA0021.jpg";
+import sunshineSelfie from "../assets/memories/IMG-20261202-WA0111.jpg";
+import birthdayTogether from "../assets/memories/IMG-20261204-WA0066.jpg";
+import quietMoment from "../assets/memories/IMG-20261204-WA0108.jpg";
+import puppyCuddles from "../assets/memories/IMG-20261207-WA0040.jpg";
 
 export const tribute = {
   name: "Chakku",
   nickname: "Chakku",
   from: "Rajesh",
   date: "December 22",
-  heroImage: flowers,
-  heroImageAlt: "Soft blush roses and delicate flowers in warm afternoon light",
+  heroImage: birthdayTogether,
+  heroImageAlt:
+    "Together at a birthday celebration with gold balloons and a birthday banner",
   opening: [
     "Some people make the world a little brighter.",
     "You, Chakku, make it feel like home.",
@@ -83,36 +84,44 @@ export const tribute = {
   ],
   memories: [
     {
-      src: coast,
-      alt: "A wooden boat on a still alpine lake surrounded by green mountains",
+      src: sunshineSelfie,
+      alt: "An outdoor selfie together, with yellow flowers tucked beside a smile",
       caption: "Somewhere, just us.",
       detail:
-        "For all the places we will get lost in, and all the moments we will find ourselves.",
-      location: "A little escape",
+        "A little sunshine, your smile, and us. Sometimes that is everything I could ask for.",
+      location: "Our little sunshine",
     },
     {
-      src: sunlight,
-      alt: "Sunlight falling through a leafy green forest",
+      src: woodlandSelfie,
+      alt: "Smiling together beneath the trees on a quiet afternoon",
       caption: "The little golden things.",
       detail:
-        "A reminder that the best parts of life are often the smallest—a slow afternoon, good food, and extra time together.",
-      location: "An ordinary kind of magic",
+        "A quiet place, a little fresh air, and time with you. The ordinary moments are the ones I want to keep.",
+      location: "A moment under the trees",
     },
     {
-      src: mountains,
-      alt: "A green alpine valley framed by snow-covered peaks beneath a blue sky",
-      caption: "A world to discover.",
+      src: birthdayTogether,
+      alt: "Smiling side by side in front of gold birthday decorations",
+      caption: "Another year, together.",
       detail:
-        "There is a whole world out there. My favourite part will always be seeing it beside you.",
-      location: "Our someday list",
+        "The gold decorations, the biggest smiles, and you beside me. Here is to many more celebrations together.",
+      location: "A birthday to remember",
     },
     {
-      src: coffee,
-      alt: "A kettle pouring hot water over a glass pour-over coffee maker",
+      src: quietMoment,
+      alt: "A close-up selfie together while resting on patterned pillows",
       caption: "My favourite place is you.",
       detail:
-        "No grand plans needed. Just you, me, something warm, and nowhere else we need to be.",
-      location: "The everyday favourites",
+        "No grand plans. No need to be anything but ourselves. Just you, me, and nowhere else we need to be.",
+      location: "Our quiet kind of happy",
+    },
+    {
+      src: puppyCuddles,
+      alt: "A gentle cuddle with a white dog in the afternoon sunlight",
+      caption: "That heart of yours.",
+      detail:
+        "The way you give love so naturally, even in the smallest moments. This is the softness I adore in you.",
+      location: "Love in the little things",
     },
   ],
   wishes: [
