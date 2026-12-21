@@ -173,7 +173,7 @@ export default function App() {
             </h1>
             <div className="hero-divider">
               <span />
-              <Flower2 size={20} strokeWidth={1.15} />
+              <Heart size={20} strokeWidth={1.15} />
               <span />
             </div>
             <p className="hero-declaration">
@@ -197,9 +197,9 @@ export default function App() {
 
         <div className="dedication-strip">
           <span>My favourite person.</span>
-          <Flower2 size={15} />
+          <Heart size={13} />
           <span>My softest place.</span>
-          <Flower2 size={15} />
+          <Heart size={13} />
           <span>My always.</span>
         </div>
 
@@ -319,7 +319,7 @@ export default function App() {
         </section>
 
         <section className="finale" id="finale" aria-labelledby="finale-title">
-          <Flower2 size={34} strokeWidth={0.8} />
+          <Heart size={34} strokeWidth={0.8} />
           <p className="eyebrow">TODAY, TOMORROW, AND ALL THE DAYS AFTER</p>
           <h2 id="finale-title">
             Here is to you, <em>Chakku.</em>

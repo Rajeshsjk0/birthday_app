@@ -2085,3 +2085,169 @@ svg {
     transform: none;
   }
 }
+
+/* A palette of rose, velvet and warm paper for the love letter. */
+:root {
+  color: #553b43;
+  background: #fff8f5;
+  --paper: #fff8f5;
+  --plum: #853b55;
+  --plum-dark: #58233c;
+  --gold: #a87567;
+  --ink: #553b43;
+  --muted: #765c64;
+  --line: #e6cdd0;
+}
+
+.opening-gate {
+  background:
+    radial-gradient(ellipse at 50% 35%, #9a5266 0%, #72314c 52%, #481b34 100%);
+}
+.gate-orbit { border-color: #f3c8c03d; }
+.gate-eyebrow,
+.gate-date { color: #f4d5d2; }
+.gate-script { color: #f8c7c5; }
+.gate-content h1 { color: #fff9f4; }
+.gate-content h1 em { color: #efb4b5; }
+.gate-description { color: #fce3dc; }
+.gate-envelope {
+  background: #c97f8f;
+  border-color: #f4c9c4;
+  box-shadow: 0 20px 50px #30102055;
+}
+.gate-envelope::before { background: #e8adb0; }
+.gate-envelope::after { background: #f5d1cc; }
+.gate-seal { background: #82354d; }
+.gate-button {
+  background: #fff4ed;
+  color: #692b43;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px #401a2a3d;
+}
+.gate-button:hover { background: #ffe2dc; }
+.opening-gate button:focus-visible { outline-color: #fff4ed; }
+
+.site-header {
+  background: #fff8f5;
+  border-color: #efdcda;
+}
+.main-nav { color: #694852; }
+.header-date { color: #815d64; }
+.hero-photo { opacity: 1; }
+.hero-wash {
+  background:
+    linear-gradient(90deg, #481c35d9 0%, #60243fbe 48%, #4b1d3290 100%),
+    linear-gradient(0deg, #461a31ba, transparent 38%, #461a3159);
+}
+.hero h1 { color: #fff9f4; text-shadow: 0 2px 24px #3c132e80; }
+.hero h1 em { color: #ffd2d2; }
+.hero-prelude,
+.hero-declaration,
+.hero-signature { color: #fff1ed; }
+.hero .date-badge {
+  color: #fff4ec;
+  background: #51213680;
+  border-color: #f8d3c993;
+}
+.hero .date-badge > span { background: #ffd9c5; }
+.hero-divider { color: #ffd1c9; }
+.hero-divider span { background: #ffd1c99c; }
+.hero .primary-button {
+  background: #fff4ed;
+  color: #642b43;
+  border-color: #fff4ed;
+  border-radius: 30px;
+}
+.hero .primary-button:hover { background: #ffded8; }
+.hero a:focus-visible { outline-color: #fff4ed; }
+.hero-footnote { color: #fff0e9; }
+.hero-footnote a { color: #fff0e9; border-color: #ffe2dca6; }
+.dedication-strip {
+  background: #f6e1e1;
+  border-color: #edccce;
+  color: #843f55;
+}
+.dedication-strip svg { color: #b05d70; }
+
+.birthday-section {
+  background: radial-gradient(ellipse at center, #fff5f1, #f8dedd);
+}
+.birthday-eyebrow,
+.eyebrow { color: #8b5361; }
+.birthday-countdown,
+.cake-hint { color: #76515a; }
+.letter-section { background: #fff8f5; }
+.letter-body > div > p { color: #5e454a; }
+.letter-body blockquote { border-color: #c77b87; }
+.letter-flower { color: #bd7683; }
+.qualities-section {
+  background: #f9e9e9;
+  border-color: #efd2d5;
+}
+.quality-card {
+  background: #fff9f6;
+  border-color: #ebd0d1;
+  border-radius: 8px;
+  box-shadow: 0 9px 24px #8f42530d;
+}
+.quality-card:hover,
+.quality-card.is-revealed { background: #f7dce0; }
+.quality-top,
+.quality-reveal { color: #b36a7b; }
+.quality-subtitle { color: #795b63; }
+.timeline-section { background: #fff8f5; }
+.milestone > p:last-child { color: #70555c; }
+.memories-section {
+  background: #f6dfe2;
+  border-color: #ebc8ce;
+}
+.polaroid {
+  background: #fffaf7;
+  border-color: #efd6d5;
+  box-shadow: 0 9px 24px #7137471c;
+}
+.gallery-annotation,
+.polaroid-caption { color: #985267; }
+.wishes-section { background: #fff8f5; }
+.envelope,
+.envelope:nth-child(even) {
+  background: #f2d6d9;
+  border-color: #deb5bd;
+}
+.envelope-fold,
+.envelope:nth-child(even) .envelope-fold {
+  background: #fbe8e6;
+  border-color: #e8c5c6;
+}
+.envelope:hover { background: #edc7cd; }
+.envelope-overline { color: #87535f; }
+.modal { border-color: #e7cbd0; }
+.modal::backdrop { background: #3e172bc4; }
+.music-control button {
+  background: #fff8f5f2;
+  border-color: #d9b2b8;
+}
+
+.finale {
+  background: radial-gradient(ellipse at 50% 0%, #985168, #682c47 70%, #51213a);
+  border-color: #71364d;
+}
+.finale > svg,
+.finale .eyebrow,
+.finale > p:not(.eyebrow),
+.finale-signature { color: #ffe8e1; }
+.finale h2 { color: #fff9f4; }
+.finale h2 em { color: #ffc9cc; }
+.celebrate-button {
+  color: #fff5ed;
+  border-color: #ffd4ce;
+}
+.celebrate-button:hover { background: #ffffff1a; }
+.replay-button { color: #ffe8e1; }
+.finale button:focus-visible { outline-color: #fff4ed; }
+.site-footer { background: #fff8f5; }
+
+@media (hover: none) {
+  .quality-card:hover { background: #fff9f6; }
+  .quality-card.is-revealed { background: #f7dce0; }
+}
