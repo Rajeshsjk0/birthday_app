@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, FormEvent, ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -142,8 +142,6 @@ export default function App() {
   const [wish, setWish] = useState<number | null>(null);
   const [stored] = useState(readNotes);
   const [notes, setNotes] = useState<Note[]>(stored.notes);
-  const [storageError, setStorageError] = useState(stored.error);
-  const [status, setStatus] = useState("");
   const [sparkles, setSparkles] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -166,53 +164,14 @@ export default function App() {
     return () => window.clearTimeout(timeout);
   }, [sparkles]);
 
-  function persist(next: Note[], success: string) {
+  function persist(next: Note[]) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
       setNotes(next);
-      setStorageError("");
-      setStatus(success);
       return true;
     } catch {
-      setStorageError(
-        "This browser could not save your wish. Your message is still here; try again when browser storage is available.",
-      );
-      setStatus("");
       return false;
     }
-  }
-
-  function saveNote(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    if (!name || !message) {
-      setStatus("Add your name and a few words before saving your wish.");
-      return;
-    }
-    if (storageError && stored.error) {
-      setStatus(
-        "Saved browser data could not be read. To protect your existing wishes, new notes cannot overwrite it.",
-      );
-      return;
-    }
-    if (
-      persist(
-        [
-          ...notes,
-          {
-            id: crypto.randomUUID(),
-            name,
-            message,
-            date: new Date().toISOString(),
-          },
-        ],
-        "A little love, saved.",
-      )
-    )
-      form.reset();
   }
 
   const currentMemory = memory !== null ? tribute.memories[memory] : null;
@@ -530,10 +489,7 @@ export default function App() {
                       title={`Delete wish from ${note.name}`}
                       aria-label={`Delete wish from ${note.name}`}
                       onClick={() =>
-                        persist(
-                          notes.filter((item) => item.id !== note.id),
-                          "Wish removed from this device.",
-                        )
+                        persist(notes.filter((item) => item.id !== note.id))
                       }
                     >
                       <Trash2 size={15} />
