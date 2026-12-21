@@ -101,6 +101,11 @@ export function MemoriesChapter({ onOpen }: { onOpen: (index: number) => void })
         </SectionHeading>
         <span className="handwriting gallery-annotation">little moments, big feelings <ArrowDown size={24} strokeWidth={1} /></span>
       </div>
+      <div className="scrapbook-intro" aria-hidden="true">
+        <span>our little collection</span>
+        <Heart size={16} strokeWidth={1.2} />
+        <span>made with love</span>
+      </div>
       <div className="memory-grid">
         {tribute.memories.map((item, index) => (
           <motion.button
@@ -113,6 +118,7 @@ export function MemoriesChapter({ onOpen }: { onOpen: (index: number) => void })
             onClick={() => onOpen(index)}
             aria-label={`Open memory: ${item.caption}`}
           >
+            <span className="scrapbook-tape" aria-hidden="true" />
             <span className="polaroid-image">
               <motion.img src={item.src} alt={item.alt}
                 layoutId={reducedMotion ? undefined : `memory-${index}`}

@@ -18,6 +18,24 @@ export const tribute = {
     "Some people make the world a little brighter.",
     "You, Chakku, make it feel like home.",
   ],
+  littleNotes: [
+    {
+      label: "A LITTLE REMINDER",
+      message: "In a world full of moments, my favourites are the ones with you.",
+      signoff: "always yours",
+    },
+    {
+      label: "TUCKED IN HERE FOR YOU",
+      message: "Whatever tomorrow brings, I am so glad we get to find it together.",
+      signoff: "hand in hand",
+    },
+  ],
+  surprise: {
+    hint: "A little heart is keeping a secret.",
+    title: "One more thing, my love.",
+    message: "In every version of the future I dream about, there you are. Thank you for being my favourite part of every day.",
+    signoff: "Always you, always us.",
+  },
   letter: [
     "Some things are hard to put into words. How lucky I feel to love you—and to call you mine—is one of them. Today, on December 22, I want to try.",
     "I love the little things about you: the way your face lights up when you talk about what you love, the kindness you give so freely, and your laugh, which turns even an ordinary day into my favourite memory.",

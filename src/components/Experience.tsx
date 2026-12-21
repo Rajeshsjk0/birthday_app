@@ -179,9 +179,11 @@ export function BirthdayCelebration() {
           onClick={() => setWished(!wished)}
           aria-label={wished ? "Light the candles again" : "Make a wish and blow out the candles"}
         >
+          <span className="cake-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></span>
           <span className="cake-candles" aria-hidden="true">
             {[0, 1, 2].map((i) => <span className="candle" key={i}><span className="flame" /></span>)}
           </span>
+          {wished && <span className="cake-smoke" aria-hidden="true"><span /><span /><span /></span>}
           <span className="cake-top" aria-hidden="true" />
           <span className="cake-body" aria-hidden="true" />
           <span className="cake-plate" aria-hidden="true" />

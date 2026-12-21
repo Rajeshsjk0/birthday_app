@@ -23,6 +23,7 @@ npm run preview
 ## Make It Yours
 
 - Edit `src/data/tributeData.ts` for names, date, letter, qualities, timeline, photo captions, Open When notes, and closing copy. Change both `date` and `birthday` when changing the celebration date; the countdown uses the visitor's local calendar date. Timeline chapters are intentionally non-specific; replace them with real memories and milestones.
+- Edit `littleNotes` for the illustrated interludes and `surprise` for the hint and hidden heart's message. The heart opens a note after the journey chapter.
 - Music uses `public/song.mp3`, configured via `musicUrl` in `src/data/tributeData.ts`. Use music you have permission to share. The base URL keeps the song working on GitHub Pages. Set `musicUrl` to an empty string to hide the music control. Playback starts only when the visitor presses the music button; a previously enabled preference is remembered, but never starts audio automatically. Playback and storage errors are shown on screen.
 - The gallery uses your five personal JPG photos in `src/assets/memories/`. Replace an image with the same filename for the simplest swap, or add a new image and update its import and `memories` entry in the data file. Update each image's alt text and captions too. Images are bundled locally and do not depend on a remote photo service at runtime.
 - The opening uses `heroImage`, currently the birthday celebration photo. Gallery photos use portrait frames, and the lightbox shows each complete photo without cropping. Compress photos before adding them, ideally under 500 KB each.
@@ -49,7 +50,7 @@ Messages render as text, not HTML. Unavailable storage and unreadable saved data
 
 ## Accessibility and Motion
 
-All controls support keyboard navigation and visible focus. Open the envelope to start, then follow the sections or use the navigation. Tap the cake to make a wish; tap it again to relight the candles. Gallery and wish dialogs use the browser's native modal dialog for focus containment, Escape dismissal, and focus restoration. In the gallery, use the arrows or swipe left/right; swipe down on the photo to close it. Quality cards reveal on hover or toggle on tap/Enter/Space. The mobile navigation is collapsible. Reduced-motion preferences remove moving effects, smooth scrolling, and confetti. The optional finale celebration otherwise stops automatically after seven seconds and can be toggled off early.
+All controls support keyboard navigation and visible focus. Open the envelope to start, then follow the sections or use the navigation. Tap the cake to make a wish; tap it again to relight the candles. Gallery, wish, and secret-note dialogs use the browser's native modal dialog for focus containment, Escape dismissal, and focus restoration. In the gallery, use the arrows or swipe left/right; swipe down on the photo to close it. Quality cards reveal on hover or toggle on tap/Enter/Space. The mobile navigation is collapsible. Reduced-motion preferences remove moving effects, smooth scrolling, and confetti. The optional finale celebration otherwise stops automatically after seven seconds and can be toggled off early. The new celebration effects are silent; the song remains independently controlled.
 
 ## Personal Photos
 

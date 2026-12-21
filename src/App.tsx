@@ -20,6 +20,7 @@ import { tribute } from "./data/tributeData";
 import { BirthdayCelebration, FloatingHearts, HeroPhoto, JourneyChrome, MusicControl, OpeningGate } from "./components/Experience";
 import { JourneyChapter, MemoriesChapter, QualitiesChapter, SectionHeading } from "./components/Chapters";
 import { Modal } from "./components/Modal";
+import { LoveNote } from "./components/LoveNote";
 
 type Note = { id: string; name: string; message: string; date: string };
 type StoredNotes = { notes: Note[]; error: string };
@@ -57,6 +58,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [memory, setMemory] = useState<number | null>(null);
   const [wish, setWish] = useState<number | null>(null);
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
   const [stored] = useState(readNotes);
   const [notes, setNotes] = useState<Note[]>(stored.notes);
   const [notesError, setNotesError] = useState(stored.error);
@@ -254,8 +256,10 @@ export default function App() {
           </article>
         </section>
 
+        <LoveNote note={tribute.littleNotes[0]} />
         <QualitiesChapter />
         <JourneyChapter />
+        <LoveNote note={tribute.littleNotes[1]} onSurprise={() => setSurpriseOpen(true)} />
         <MemoriesChapter onOpen={setMemory} />
 
         <section className="wishes-section section-pad" id="wishes">
@@ -388,6 +392,12 @@ export default function App() {
                   ))}
                 </div>
               ))}
+              <div className="finale-heart-burst">
+                {Array.from({ length: 8 }, (_, heart) => (
+                  <Heart key={heart} size={13} fill="currentColor"
+                    style={{ "--heart-ray": heart } as CSSProperties} />
+                ))}
+              </div>
             </div>
           )}
         </section>
@@ -403,6 +413,17 @@ export default function App() {
         </span>
       </footer>
 
+      {surpriseOpen && (
+        <Modal label="A secret love note" onClose={() => setSurpriseOpen(false)} className="secret-modal">
+          <div className="secret-message">
+            <Heart className="secret-message-heart" size={30} fill="currentColor" aria-hidden="true" />
+            <p className="secret-message-eyebrow">A SECRET, JUST FOR YOU</p>
+            <h2>{tribute.surprise.title}</h2>
+            <p>{tribute.surprise.message}</p>
+            <span className="handwriting">{tribute.surprise.signoff}</span>
+          </div>
+        </Modal>
+      )}
       {currentMemory && memory !== null && (
         <Modal
           label={currentMemory.caption}

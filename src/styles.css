@@ -2251,3 +2251,199 @@ svg {
   .quality-card:hover { background: #fff9f6; }
   .quality-card.is-revealed { background: #f7dce0; }
 }
+
+.love-note {
+  padding: 48px max(6%, calc((100% - 1120px) / 2));
+  background: #f9e9e9;
+}
+.love-note-card {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 38px 90px;
+  border: 1px solid #e8c5c8;
+  background: #fff9f6;
+  text-align: center;
+  box-shadow: 0 12px 30px #803a4e0b;
+}
+.love-note-card::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: calc(50% - 29px);
+  width: 58px;
+  height: 18px;
+  background: #e8bbc1b3;
+  transform: rotate(-3deg);
+}
+.love-note-label,
+.secret-message-eyebrow {
+  color: #875462;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.love-note-message {
+  max-width: 540px;
+  margin: 13px auto 0;
+  color: var(--plum);
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 35px);
+  font-style: italic;
+  line-height: 1.25;
+}
+.love-note-signoff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #9c6171;
+  font-family: var(--hand);
+  font-size: 22px;
+}
+.love-note-art {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #c78890;
+  pointer-events: none;
+}
+.love-note-art-left { top: 24px; left: 23px; transform: rotate(-15deg); }
+.love-note-art-right { right: 24px; bottom: 25px; transform: rotate(17deg); }
+.love-note-art svg:last-child { color: #c99a85; }
+.love-note.is-in-view .love-note-art svg:first-child { animation: note-bloom 1.2s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes note-bloom {
+  from { transform: rotate(-20deg) scale(.9); }
+  to { transform: rotate(0) scale(1); }
+}
+.secret-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 17px;
+  color: #79565f;
+  font-size: 11px;
+}
+.secret-heart {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e5bfc4;
+  border-radius: 50%;
+  background: #fae7e8;
+  color: #a64e67;
+  transition: background 180ms, transform 160ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .secret-heart:hover { background: #f3d0d5; transform: translateY(-2px); }
+}
+.secret-heart:active { transform: scale(.97); }
+.secret-message {
+  padding: 58px 40px 48px;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #fae6e5, #fff8f5 70%);
+}
+.secret-message-heart { color: #bd7886; }
+.secret-message-eyebrow { margin-top: 18px; }
+.secret-message h2 { margin-top: 16px; font-size: clamp(38px, 5vw, 50px); }
+.secret-message > p:not(.secret-message-eyebrow) {
+  max-width: 440px;
+  margin: 20px auto;
+  color: #60454d;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.secret-message .handwriting { display: block; }
+.scrapbook-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 46px;
+  color: #955367;
+  font-family: var(--hand);
+  font-size: 20px;
+}
+.memory-grid { margin-top: 24px; }
+.polaroid { position: relative; }
+.scrapbook-tape {
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: calc(50% - 25px);
+  width: 50px;
+  height: 17px;
+  background: #e8c2bbd9;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.polaroid:nth-child(even) .scrapbook-tape {
+  background: #e7b5c2d9;
+  transform: rotate(6deg);
+}
+.cake-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.cake-sparkles span {
+  position: absolute;
+  opacity: 0;
+  color: #bd7485;
+  font-size: 17px;
+}
+.cake-sparkles span:nth-child(1) { left: 0; top: 20px; }
+.cake-sparkles span:nth-child(2) { right: 0; top: 30px; }
+.cake-sparkles span:nth-child(3) { right: 18px; top: 0; }
+.birthday-cake.is-wished .cake-sparkles span { animation: cake-sparkle 800ms ease-out both; }
+.birthday-cake.is-wished .cake-sparkles span:nth-child(2) { animation-delay: 80ms; }
+.birthday-cake.is-wished .cake-sparkles span:nth-child(3) { animation-delay: 160ms; }
+.cake-smoke {
+  position: absolute;
+  top: -17px;
+  left: 42px;
+  display: flex;
+  gap: 25px;
+}
+.cake-smoke span {
+  width: 8px;
+  height: 14px;
+  border-left: 1px solid #a68b8d;
+  border-radius: 50%;
+  opacity: 0;
+  animation: cake-smoke 900ms ease-out both;
+}
+@keyframes cake-sparkle {
+  0% { opacity: 0; transform: translateY(5px) scale(.8); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-15px) scale(1.15); }
+}
+@keyframes cake-smoke {
+  0% { opacity: .7; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-17px); }
+}
+.finale-heart-burst { position: absolute; top: 45%; left: 50%; }
+.finale-heart-burst svg {
+  position: absolute;
+  color: #ffccd0;
+  opacity: 0;
+  animation: finale-heart 1.8s 250ms cubic-bezier(.23, 1, .32, 1) both;
+}
+@keyframes finale-heart {
+  0% { opacity: 0; transform: rotate(calc(var(--heart-ray) * 45deg)) translateY(-12px); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(calc(var(--heart-ray) * 45deg)) translateY(-115px); }
+}
+@media (max-width: 760px) {
+  .love-note { padding: 38px 6%; }
+  .love-note-card { padding: 35px 48px; }
+  .love-note-art-left { left: 10px; top: 16px; }
+  .love-note-art-right { right: 10px; bottom: 16px; }
+  .love-note-art svg:first-child { width: 27px; height: 27px; }
+  .love-note-art svg:last-child { width: 12px; height: 12px; }
+  .secret-hint { flex-wrap: wrap; }
+  .scrapbook-intro { margin-top: 32px; }
+  .memory-grid { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cake-smoke, .cake-sparkles { display: none; }
+}
