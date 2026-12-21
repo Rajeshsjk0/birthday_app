@@ -23,8 +23,8 @@ npm run preview
 ## Make It Yours
 
 - Edit `src/data/tributeData.ts` for names, date, letter, qualities, timeline, photo captions, Open When notes, and closing copy. Timeline chapters are intentionally non-specific; replace them with real memories and milestones.
-- The gallery uses **illustrative placeholder photographs, not personal photos**. Replace the five JPG files in `src/assets/memories/` with your own images, or update the imports in the data file. Use the same filenames for the simplest swap. Update each image's alt text and captions too. Images are bundled locally and do not depend on a remote photo service at runtime.
-- The opening uses `heroImage`; use a landscape floral photo with space near the centre for the greeting. Photos in the gallery work best at portrait or square aspect ratios. Compress photos before adding them, ideally under 500 KB each.
+- The gallery uses your five personal JPG photos in `src/assets/memories/`. Replace an image with the same filename for the simplest swap, or add a new image and update its import and `memories` entry in the data file. Update each image's alt text and captions too. Images are bundled locally and do not depend on a remote photo service at runtime.
+- The opening uses `heroImage`, currently the birthday celebration photo. Gallery photos use portrait frames, and the lightbox shows each complete photo without cropping. Compress photos before adding them, ideally under 500 KB each.
 - Adjust the CSS custom properties at the top of `src/styles.css` for the palette and typefaces. Google Fonts loads Cormorant Garamond, DM Sans, and La Belle Aurore; local serif and sans-serif fallbacks work if the service is unavailable. To self-host fonts, add licensed WOFF2 files and replace the Google Fonts links in `index.html`.
 - `public/favicon.svg` is an original simple heart icon.
 
@@ -50,6 +50,6 @@ Messages render as text, not HTML. Empty/whitespace-only notes are rejected; inp
 
 All controls support keyboard navigation and visible focus. Gallery and wish dialogs use the browser's native modal dialog for focus containment, Escape dismissal, and focus restoration. Quality cards reveal on hover or toggle on tap/Enter/Space. The mobile navigation is collapsible. Reduced-motion preferences disable animations, smooth scrolling, and the optional birthday confetti. Confetti otherwise stops automatically after seven seconds and can be toggled off early.
 
-## Placeholder Photo Sources
+## Personal Photos
 
-Local illustrative JPGs are sourced from Unsplash. Source photo identifiers and credit links are listed in `src/assets/memories/README.md`. Replace them with personal photos before sharing the tribute. Unsplash's license applies to these placeholder photographs; see https://unsplash.com/license.
+The stock placeholders have been replaced with your personal photos. The filename-to-photo mapping is listed in `src/assets/memories/README.md`. Only upload photos you have permission to publish, and remember that photos on the GitHub Pages site are publicly accessible.

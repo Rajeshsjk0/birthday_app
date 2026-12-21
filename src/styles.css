@@ -680,7 +680,7 @@ svg {
 }
 .memory-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 26px;
   margin-top: 53px;
   padding: 8px 0;
@@ -717,7 +717,7 @@ svg {
 }
 .polaroid-image {
   width: 100%;
-  aspect-ratio: 4/4.7;
+  aspect-ratio: 3/4;
   overflow: hidden;
   position: relative;
 }
@@ -748,7 +748,9 @@ svg {
   color: #78524e;
   font-size: 22px;
   margin-top: 20px;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.3;
+  min-height: 2.6em;
 }
 .polaroid-location {
   font-size: 7px;
@@ -1105,7 +1107,7 @@ svg {
 .lightbox-image {
   width: 100%;
   height: 350px;
-  object-fit: cover;
+  object-fit: contain;
 }
 .lightbox-copy {
   padding: 25px 32px 18px;
@@ -1276,6 +1278,7 @@ svg {
   }
   .memory-grid {
     gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .polaroid {
     padding: 9px 9px 18px;
