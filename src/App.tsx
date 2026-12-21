@@ -517,59 +517,6 @@ export default function App() {
             ))}
           </div>
 
-          <div className="wish-wall">
-            <div className="wish-wall-intro">
-              <span className="eyebrow">
-                <Mail size={15} /> THE BIRTHDAY POST
-              </span>
-              <h3>
-                A little wish.
-                <br />
-                <em>A lot of love.</em>
-              </h3>
-              <p>For Chakku, from a heart that loves her.</p>
-              <span className="privacy-note">
-                Notes stay in this browser, on this device.
-                <br />A small, private keepsake, not a shared wall.
-              </span>
-            </div>
-            <div className="wish-form-area">
-              <form onSubmit={saveNote} className="wish-form">
-                <label htmlFor="wish-name">Your name</label>
-                <input
-                  id="wish-name"
-                  name="name"
-                  placeholder="With love, from..."
-                  required
-                  maxLength={60}
-                  autoComplete="name"
-                />
-                <label htmlFor="wish-message">Your birthday wish</label>
-                <textarea
-                  id="wish-message"
-                  name="message"
-                  placeholder="Some words worth keeping..."
-                  required
-                  maxLength={1500}
-                  rows={3}
-                />
-                <div className="form-footer">
-                  <span>Something from the heart.</span>
-                  <button className="primary-button" type="submit">
-                    Save a little love <Heart size={15} />
-                  </button>
-                </div>
-              </form>
-              <p className="form-status" role="status">
-                {status}
-              </p>
-              {storageError && (
-                <p className="form-error" role="alert">
-                  {storageError}
-                </p>
-              )}
-            </div>
-          </div>
           {notes.length > 0 && (
             <div className="saved-notes" aria-label="Saved birthday wishes">
               {notes.map((note) => (
