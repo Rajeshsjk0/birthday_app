@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -11,25 +12,18 @@ import {
   Heart,
   Mail,
   Menu,
-  Plus,
-  Smile,
   Sparkles,
-  Sun,
   Trash2,
   X,
 } from "lucide-react";
 import { tribute } from "./data/tributeData";
+import { BirthdayCelebration, FloatingHearts, HeroPhoto, JourneyChrome, MusicControl, OpeningGate } from "./components/Experience";
+import { JourneyChapter, MemoriesChapter, QualitiesChapter, SectionHeading } from "./components/Chapters";
+import { Modal } from "./components/Modal";
 
 type Note = { id: string; name: string; message: string; date: string };
 type StoredNotes = { notes: Note[]; error: string };
 const storageKey = "Chakku-birthday-wishes-v1";
-const icons = {
-  heart: Heart,
-  sun: Sun,
-  flower: Flower2,
-  sparkles: Sparkles,
-  smile: Smile,
-};
 
 function readNotes(): StoredNotes {
   try {
@@ -58,91 +52,17 @@ function readNotes(): StoredNotes {
   }
 }
 
-function SectionHeading({
-  number,
-  eyebrow,
-  children,
-  description,
-}: {
-  number: string;
-  eyebrow: string;
-  children: ReactNode;
-  description?: string;
-}) {
-  return (
-    <div className="section-heading">
-      <p className="eyebrow">
-        <span>{number}</span>
-        <span className="tiny-line" />
-        {eyebrow}
-      </p>
-      <h2>{children}</h2>
-      {description && <p className="section-description">{description}</p>}
-    </div>
-  );
-}
-
-function Modal({
-  label,
-  onClose,
-  children,
-  className = "",
-}: {
-  label: string;
-  onClose: () => void;
-  children: ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const trigger = useRef(
-    document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null,
-  );
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      dialog?.close();
-      document.body.style.overflow = oldOverflow;
-      trigger.current?.focus({ preventScroll: true });
-    };
-  }, []);
-  return (
-    <dialog
-      ref={ref}
-      aria-label={label}
-      className={`modal ${className}`}
-      onCancel={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div className="modal-inner">
-        <button
-          className="icon-button modal-close"
-          aria-label="Close dialog"
-          title="Close"
-          onClick={onClose}
-        >
-          <X size={21} />
-        </button>
-        {children}
-      </div>
-    </dialog>
-  );
-}
-
 export default function App() {
+  const [opened, setOpened] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openQuality, setOpenQuality] = useState<number | null>(null);
   const [memory, setMemory] = useState<number | null>(null);
   const [wish, setWish] = useState<number | null>(null);
   const [stored] = useState(readNotes);
   const [notes, setNotes] = useState<Note[]>(stored.notes);
+  const [notesError, setNotesError] = useState(stored.error);
   const [sparkles, setSparkles] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const heroTitle = useRef<HTMLHeadingElement>(null);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -164,12 +84,18 @@ export default function App() {
     return () => window.clearTimeout(timeout);
   }, [sparkles]);
 
+  useEffect(() => {
+    if (opened) heroTitle.current?.focus({ preventScroll: true });
+  }, [opened]);
+
   function persist(next: Note[]) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
       setNotes(next);
+      setNotesError("");
       return true;
     } catch {
+      setNotesError("Your wish could not be deleted because browser storage is unavailable.");
       return false;
     }
   }
@@ -177,8 +103,18 @@ export default function App() {
   const currentMemory = memory !== null ? tribute.memories[memory] : null;
   const currentWish = wish !== null ? tribute.wishes[wish] : null;
 
+  if (!opened) return <OpeningGate onOpen={() => setOpened(true)} />;
+
+  function moveMemory(direction: number) {
+    setMemory((current) => current === null ? null :
+      (current + direction + tribute.memories.length) % tribute.memories.length);
+  }
+
   return (
     <>
+      <JourneyChrome />
+      <FloatingHearts />
+      <MusicControl />
       <a className="skip-link" href="#letter">
         Skip to the letter
       </a>
@@ -219,12 +155,7 @@ export default function App() {
 
       <main>
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <img
-            className="hero-photo"
-            src={tribute.heroImage}
-            alt={tribute.heroImageAlt}
-            fetchPriority="high"
-          />
+          <HeroPhoto />
           <div className="hero-wash" />
           <div className="hero-content">
             <p className="date-badge">
@@ -235,7 +166,7 @@ export default function App() {
             <p className="hero-prelude">
               The world got a little lovelier on this day.
             </p>
-            <h1 id="hero-title">
+            <h1 id="hero-title" ref={heroTitle} tabIndex={-1}>
               Happy Birthday,
               <br />
               <em>{tribute.name}.</em>
@@ -272,6 +203,8 @@ export default function App() {
           <span>My always.</span>
         </div>
 
+        <BirthdayCelebration />
+
         <section
           className="letter-section section-pad"
           id="letter"
@@ -304,7 +237,7 @@ export default function App() {
             </span>
             <h3>My dearest Chakku,</h3>
             {tribute.letter.map((paragraph, index) => (
-              <div key={paragraph}>
+              <div key={paragraph} className="letter-paragraph">
                 <p>{paragraph}</p>
                 {index === 2 && (
                   <blockquote>“{tribute.letterPullQuote}”</blockquote>
@@ -321,131 +254,9 @@ export default function App() {
           </article>
         </section>
 
-        <section className="qualities-section section-pad" id="qualities">
-          <SectionHeading
-            number="02"
-            eyebrow="THE LITTLE THINGS"
-            description="A few of the countless reasons I fall for you, over and over."
-          >
-            So much to love.
-            <br />
-            <em>So entirely you.</em>
-          </SectionHeading>
-          <div className="qualities-grid">
-            {tribute.qualities.map((quality, index) => {
-              const Icon = icons[quality.icon as keyof typeof icons];
-              return (
-                <button
-                  className={`quality-card ${openQuality === index ? "is-revealed" : ""}`}
-                  key={quality.title}
-                  aria-expanded={openQuality === index}
-                  aria-controls={`quality-note-${index}`}
-                  onClick={() =>
-                    setOpenQuality(openQuality === index ? null : index)
-                  }
-                >
-                  <span className="quality-top">
-                    <Icon size={28} strokeWidth={1.1} />
-                    <span className="quality-number">0{index + 1}</span>
-                  </span>
-                  <h3>{quality.title}</h3>
-                  <span className="quality-subtitle">{quality.subtitle}</span>
-                  <span className="quality-note" id={`quality-note-${index}`}>
-                    {quality.note}
-                  </span>
-                  <span className="quality-reveal">
-                    <Heart size={13} />
-                    <Plus size={16} />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <p className="section-afterword">
-            And a thousand little things I am still finding words for.
-          </p>
-        </section>
-
-        <section className="timeline-section section-pad" id="journey">
-          <SectionHeading
-            number="03"
-            eyebrow="A BEAUTIFUL BECOMING"
-            description="This is not just a celebration of another year. It is a celebration of you."
-          >
-            To every chapter.
-            <br />
-            <em>And the courage in between.</em>
-          </SectionHeading>
-          <div className="timeline">
-            {tribute.milestones.map((milestone) => (
-              <article className="milestone" key={milestone.chapter}>
-                <span className="milestone-marker">
-                  <span />
-                </span>
-                <p className="eyebrow">
-                  CHAPTER {milestone.chapter}{" "}
-                  <span className="chapter-label">/ {milestone.label}</span>
-                </p>
-                <h3>{milestone.title}</h3>
-                <p>{milestone.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="journey-note">
-            <Heart size={17} strokeWidth={1.3} />
-            <p>
-              For everything you have been through.
-              <br />
-              <em>And everything you are becoming.</em>
-            </p>
-          </div>
-        </section>
-
-        <section className="memories-section section-pad" id="memories">
-          <div className="memories-heading">
-            <SectionHeading
-              number="04"
-              eyebrow="THE MOMENTS WE KEEP"
-              description="Not perfect pictures. Just little pieces of a life I love with you."
-            >
-              Life looks better
-              <br />
-              <em>with you in it.</em>
-            </SectionHeading>
-            <span className="handwriting gallery-annotation">
-              little moments, big feelings{" "}
-              <ArrowDown size={24} strokeWidth={1} />
-            </span>
-          </div>
-          <div className="memory-grid">
-            {tribute.memories.map((item, index) => (
-              <button
-                className={`polaroid polaroid-${index}`}
-                key={item.src}
-                onClick={() => setMemory(index)}
-                aria-label={`Open memory: ${item.caption}`}
-              >
-                <span className="polaroid-image">
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    width="600"
-                    height="720"
-                  />
-                  <span className="photo-open">
-                    <Plus size={24} />
-                  </span>
-                </span>
-                <span className="polaroid-caption">{item.caption}</span>
-                <span className="polaroid-location">{item.location}</span>
-              </button>
-            ))}
-          </div>
-          <p className="section-afterword">
-            So many memories behind us. So much beautiful life ahead.
-          </p>
-        </section>
+        <QualitiesChapter />
+        <JourneyChapter />
+        <MemoriesChapter onOpen={setMemory} />
 
         <section className="wishes-section section-pad" id="wishes">
           <SectionHeading
@@ -457,9 +268,14 @@ export default function App() {
           </SectionHeading>
           <div className="envelope-grid">
             {tribute.wishes.map((item, index) => (
-              <button
+              <motion.button
                 className="envelope"
                 key={item.label}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 onClick={() => setWish(index)}
               >
                 <span className="envelope-fold" />
@@ -472,10 +288,11 @@ export default function App() {
                 <span className="envelope-overline">OPEN WHEN</span>
                 <span className="envelope-label">{item.label}</span>
                 <ArrowRight className="envelope-arrow" size={17} />
-              </button>
+              </motion.button>
             ))}
           </div>
 
+          {notesError && <p className="notes-error" role="alert">{notesError}</p>}
           {notes.length > 0 && (
             <div className="saved-notes" aria-label="Saved birthday wishes">
               {notes.map((note) => (
@@ -501,7 +318,7 @@ export default function App() {
           )}
         </section>
 
-        <section className="finale" aria-labelledby="finale-title">
+        <section className="finale" id="finale" aria-labelledby="finale-title">
           <Flower2 size={34} strokeWidth={0.8} />
           <p className="eyebrow">TODAY, TOMORROW, AND ALL THE DAYS AFTER</p>
           <h2 id="finale-title">
@@ -532,6 +349,11 @@ export default function App() {
                 : "A little birthday magic"}
             {sparkles && <Check size={14} />}
           </button>
+          <button className="replay-button" onClick={() => {
+            setSparkles(false);
+            setOpened(false);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }}>Experience it again <span aria-hidden="true">↗</span></button>
           {sparkles && !reducedMotion && (
             <div className="confetti" aria-hidden="true">
               {Array.from({ length: 42 }, (_, index) => (
@@ -557,6 +379,17 @@ export default function App() {
               ))}
             </div>
           )}
+          {sparkles && !reducedMotion && (
+            <div className="finale-fireworks" aria-hidden="true">
+              {Array.from({ length: 3 }, (_, burst) => (
+                <div className={`firework firework-${burst}`} key={burst}>
+                  {Array.from({ length: 12 }, (_, ray) => (
+                    <span key={ray} style={{ "--ray": ray } as CSSProperties}>✦</span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       </main>
       <footer className="site-footer">
@@ -575,11 +408,27 @@ export default function App() {
           label={currentMemory.caption}
           onClose={() => setMemory(null)}
           className="memory-modal"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") { event.preventDefault(); moveMemory(-1); }
+            if (event.key === "ArrowRight") { event.preventDefault(); moveMemory(1); }
+          }}
         >
-          <img
+          <motion.img
             className="lightbox-image"
             src={currentMemory.src}
             alt={currentMemory.alt}
+            layoutId={reducedMotion ? undefined : `memory-${memory}`}
+            onTouchStart={(event) => {
+              if (event.touches.length === 1) touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+            }}
+            onTouchEnd={(event) => {
+              if (!touchStart.current || event.changedTouches.length !== 1) return;
+              const dx = event.changedTouches[0].clientX - touchStart.current.x;
+              const dy = event.changedTouches[0].clientY - touchStart.current.y;
+              touchStart.current = null;
+              if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) moveMemory(dx < 0 ? 1 : -1);
+              else if (dy > 100 && Math.abs(dy) > Math.abs(dx)) setMemory(null);
+            }}
           />
           <div className="lightbox-copy">
             <span className="eyebrow">
@@ -595,12 +444,7 @@ export default function App() {
                 className="icon-button"
                 aria-label="Previous memory"
                 title="Previous memory"
-                onClick={() =>
-                  setMemory(
-                    (memory - 1 + tribute.memories.length) %
-                      tribute.memories.length,
-                  )
-                }
+                onClick={() => moveMemory(-1)}
               >
                 <ChevronLeft size={22} />
               </button>
@@ -609,9 +453,7 @@ export default function App() {
                 className="icon-button"
                 aria-label="Next memory"
                 title="Next memory"
-                onClick={() =>
-                  setMemory((memory + 1) % tribute.memories.length)
-                }
+                onClick={() => moveMemory(1)}
               >
                 <ChevronRight size={22} />
               </button>

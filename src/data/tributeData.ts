@@ -9,6 +9,8 @@ export const tribute = {
   nickname: "Chakku",
   from: "Rajesh",
   date: "December 22",
+  birthday: { month: 12, day: 22 },
+  musicUrl: `${import.meta.env.BASE_URL}song.mp3`,
   heroImage: birthdayTogether,
   heroImageAlt:
     "Together at a birthday celebration with gold balloons and a birthday banner",

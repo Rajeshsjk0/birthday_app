@@ -1,6 +1,6 @@
 # For Chakku, With Love
 
-A personal December 22 birthday tribute from Rajesh to Chakku. Built with React, TypeScript, Vite, Lucide icons, and lightweight CSS animation. No backend, UI framework, or analytics.
+A personal December 22 birthday tribute from Rajesh to Chakku. Built with React, TypeScript, Vite, Lucide icons, and Framer Motion. No backend or analytics.
 
 ## Run Locally
 
@@ -22,7 +22,8 @@ npm run preview
 
 ## Make It Yours
 
-- Edit `src/data/tributeData.ts` for names, date, letter, qualities, timeline, photo captions, Open When notes, and closing copy. Timeline chapters are intentionally non-specific; replace them with real memories and milestones.
+- Edit `src/data/tributeData.ts` for names, date, letter, qualities, timeline, photo captions, Open When notes, and closing copy. Change both `date` and `birthday` when changing the celebration date; the countdown uses the visitor's local calendar date. Timeline chapters are intentionally non-specific; replace them with real memories and milestones.
+- Music uses `public/song.mp3`, configured via `musicUrl` in `src/data/tributeData.ts`. Use music you have permission to share. The base URL keeps the song working on GitHub Pages. Set `musicUrl` to an empty string to hide the music control. Playback starts only when the visitor presses the music button; a previously enabled preference is remembered, but never starts audio automatically. Playback and storage errors are shown on screen.
 - The gallery uses your five personal JPG photos in `src/assets/memories/`. Replace an image with the same filename for the simplest swap, or add a new image and update its import and `memories` entry in the data file. Update each image's alt text and captions too. Images are bundled locally and do not depend on a remote photo service at runtime.
 - The opening uses `heroImage`, currently the birthday celebration photo. Gallery photos use portrait frames, and the lightbox shows each complete photo without cropping. Compress photos before adding them, ideally under 500 KB each.
 - Adjust the CSS custom properties at the top of `src/styles.css` for the palette and typefaces. Google Fonts loads Cormorant Garamond, DM Sans, and La Belle Aurore; local serif and sans-serif fallbacks work if the service is unavailable. To self-host fonts, add licensed WOFF2 files and replace the Google Fonts links in `index.html`.
@@ -42,13 +43,13 @@ The included `.github/workflows/deploy.yml` installs with `npm ci`, builds with 
 
 ## Wishes and Privacy
 
-The wishes box stores notes under `Chakku-birthday-wishes-v1` in the current origin's `localStorage`. Notes survive reloads in the same browser profile. They are **not uploaded, synced, or visible to friends on other devices**. Each friend can keep notes on their own device; a shared wall would require a backend. Clearing site data, private browsing, or changing domains may remove or separate the notes. Copy meaningful notes somewhere permanent before clearing storage. Notes may be readable by other sites hosted under the same GitHub Pages origin, so do not store sensitive information here.
+Previously saved wishes under `Chakku-birthday-wishes-v1` in the current origin's `localStorage` are displayed and can be deleted. This version does not provide a form for adding wishes. Existing notes survive reloads in the same browser profile; they are **not uploaded, synced, or visible on other devices**. Clearing site data, private browsing, or changing domains may remove or separate the notes. Copy meaningful notes somewhere permanent before clearing storage. Notes may be readable by other sites hosted under the same GitHub Pages origin, so do not store sensitive information here.
 
-Messages render as text, not HTML. Empty/whitespace-only notes are rejected; input lengths are capped. Unavailable/full storage and unreadable saved data produce a visible error instead of silently losing notes. Individual notes can be deleted.
+Messages render as text, not HTML. Unavailable storage and unreadable saved data produce a visible error instead of silently losing notes.
 
 ## Accessibility and Motion
 
-All controls support keyboard navigation and visible focus. Gallery and wish dialogs use the browser's native modal dialog for focus containment, Escape dismissal, and focus restoration. Quality cards reveal on hover or toggle on tap/Enter/Space. The mobile navigation is collapsible. Reduced-motion preferences disable animations, smooth scrolling, and the optional birthday confetti. Confetti otherwise stops automatically after seven seconds and can be toggled off early.
+All controls support keyboard navigation and visible focus. Open the envelope to start, then follow the sections or use the navigation. Tap the cake to make a wish; tap it again to relight the candles. Gallery and wish dialogs use the browser's native modal dialog for focus containment, Escape dismissal, and focus restoration. In the gallery, use the arrows or swipe left/right; swipe down on the photo to close it. Quality cards reveal on hover or toggle on tap/Enter/Space. The mobile navigation is collapsible. Reduced-motion preferences remove moving effects, smooth scrolling, and confetti. The optional finale celebration otherwise stops automatically after seven seconds and can be toggled off early.
 
 ## Personal Photos
 

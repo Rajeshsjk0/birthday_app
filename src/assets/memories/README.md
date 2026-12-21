@@ -11,3 +11,5 @@ These personal photos replace the original stock placeholders. Photo imports, ca
 | IMG-20261207-WA0040.jpg | Gallery: cuddling a white dog               |
 
 Keep the filenames unchanged when replacing these photos, or update the corresponding imports in the data file. Only publish photos you have permission to share. GitHub Pages serves these photos publicly.
+
+The two largest photos were resized and compressed for the site. Keep replacement files below 500 KB where practical.
